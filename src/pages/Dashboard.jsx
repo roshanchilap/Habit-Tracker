@@ -4,7 +4,16 @@ import HabitStats from "../components/HabitStats";
 import { useHabits } from "../context/HabitContext";
 
 const Dashboard = () => {
-  const { addHabit, habitList, changeStatus, deleteHabit } = useHabits();
+  const {
+    addHabit,
+    habitList,
+    changeStatus,
+    deleteHabit,
+    editingHabit,
+    startEditing,
+    updateHabit,
+    setEditingHabit,
+  } = useHabits();
   return (
     <div className="space-y-6">
       <div>
@@ -18,7 +27,12 @@ const Dashboard = () => {
       <HabitStats habitList={habitList} />
 
       <div className="rounded-3xl bg-white p-6 shadow-sm">
-        <HabitForm addHabit={addHabit} />
+        <HabitForm
+          addHabit={addHabit}
+          editingHabit={editingHabit}
+          updateHabit={updateHabit}
+          setEditingHabit={setEditingHabit}
+        />
       </div>
 
       <div className="rounded-3xl bg-white p-6 shadow-sm">
@@ -26,6 +40,8 @@ const Dashboard = () => {
           changeStatus={changeStatus}
           deleteHabit={deleteHabit}
           habitList={habitList}
+          editingHabit={editingHabit}
+          startEditing={startEditing}
         />
       </div>
     </div>

@@ -9,6 +9,8 @@ export const HabitProvider = ({ children }) => {
     return savedHabits ? JSON.parse(savedHabits) : [];
   });
 
+  const [editingHabit, setEditingHabit] = useState(null);
+
   const overallBestStreak = Math.max(
     0,
     ...habitList.map((habit) => getBestStreak(habit.completedDates)),
@@ -55,6 +57,18 @@ export const HabitProvider = ({ children }) => {
   const deleteHabit = (id) => {
     setHabitList((prev) => prev.filter((habit) => habit.id !== id));
   };
+  const startEditing = (id) => {
+    const habit = habitList.find((habit) => habit.id === id);
+
+    setEditingHabit(habit);
+  };
+
+  const updateHabit = (id, name) => {
+    setHabitList((prev) =>
+      prev.map((habit) => (habit.id === id ? { ...habit, name } : habit)),
+    );
+    setEditingHabit(null);
+  };
 
   return (
     <HabitContext.Provider
@@ -63,8 +77,12 @@ export const HabitProvider = ({ children }) => {
         addHabit,
         changeStatus,
         deleteHabit,
+        editingHabit,
+        setEditingHabit,
         overallBestStreak,
         overallCurrentStreak,
+        startEditing,
+        updateHabit,
       }}
     >
       {children}

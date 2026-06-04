@@ -52,7 +52,7 @@ const Sidebar = () => {
 
       {/* Streak Widget */}
       <div className="p-4">
-        <div className="rounded-3xl bg-gradient-to-r from-indigo-500 to-purple-500 p-5 text-white shadow-xl">
+        <div className="rounded-3xl bg-linear-to-r bg-slate-800 border border-slate-700 p-5 text-white shadow-xl">
           <div className="flex items-center gap-2">
             <Flame size={18} />
             <span className="text-sm opacity-90">Best Streak</span>

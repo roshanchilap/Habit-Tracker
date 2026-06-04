@@ -1,12 +1,30 @@
-import { useState } from "react";
+import { useState, useContext, useEffect } from "react";
+import { useHabits } from "../context/HabitContext";
 
 const HabitForm = ({ addHabit }) => {
   const [habitName, setHabitName] = useState("");
 
+  const { editingHabit, updateHabit, setEditingHabit } = useHabits();
+
+  useEffect(() => {
+    if (editingHabit) {
+      setHabitName(editingHabit.name);
+    }
+  }, [editingHabit]);
+
   const handleSubmit = (e) => {
     e.preventDefault();
     if (!habitName.trim()) return;
-    addHabit(habitName);
+    if (editingHabit) {
+      updateHabit(editingHabit.id, habitName);
+    } else {
+      addHabit(habitName);
+    }
+    setHabitName("");
+  };
+
+  const cancelEditing = () => {
+    setEditingHabit(null);
     setHabitName("");
   };
 
@@ -24,13 +42,32 @@ const HabitForm = ({ addHabit }) => {
           onChange={(e) => setHabitName(e.target.value)}
           className="flex-1 px-4 py-3 border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500"
         />
-
-        <button
-          type="submit"
-          className="px-6 py-3 bg-indigo-600 text-white rounded-xl hover:bg-indigo-700 transition"
-        >
-          Add
-        </button>
+        {!editingHabit ? (
+          <button
+            type="submit"
+            className="px-6 py-3 bg-indigo-600 text-white rounded-xl hover:bg-indigo-700 transition"
+          >
+            Add
+          </button>
+        ) : (
+          <>
+            <button
+              type="submit"
+              className="px-6 py-3 bg-indigo-600 text-white rounded-xl hover:bg-indigo-700 transition"
+            >
+              Save
+            </button>
+            <button
+              type="submit"
+              className="px-6 py-3 bg-indigo-600 text-white rounded-xl hover:bg-indigo-700 transition"
+              onClick={() => {
+                cancelEditing();
+              }}
+            >
+              Cancel
+            </button>
+          </>
+        )}
       </form>
     </div>
   );

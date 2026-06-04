@@ -12,7 +12,7 @@ function App() {
         <Sidebar />
 
         <main className="ml-72 h-screen overflow-y-auto">
-          <div className="min-h-full bg-gradient-to-br from-slate-50 via-slate-100 to-slate-200 p-8">
+          <div className="min-h-full bg-linear-to-br from-slate-50 via-slate-100 to-slate-200 p-8">
             <Routes>
               <Route path="/" element={<Dashboard />} />
               <Route path="/calendar" element={<Calendar />} />
