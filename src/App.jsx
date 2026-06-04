@@ -1,75 +1,28 @@
-import { useEffect, useState } from "react";
-import HabitForm from "./components/HabitForm";
-import HabitList from "./components/HabitList";
-import HabitStats from "./components/HabitStats";
+import { BrowserRouter, Routes, Route } from "react-router-dom";
 
-const App = () => {
-  const [habitList, setHabitList] = useState(() => {
-    const savedHabits = localStorage.getItem("habits");
-    return savedHabits ? JSON.parse(savedHabits) : [];
-  });
+import Dashboard from "./pages/Dashboard";
+import Calendar from "./pages/Calendar";
+import Analytics from "./pages/Analytics";
+import Sidebar from "./components/Sidebar";
 
-  const addHabit = (habitName) => {
-    const habit = {
-      id: crypto.randomUUID(),
-      name: habitName,
-      completed: false,
-      completedDates: [],
-    };
-    setHabitList((prev) => [...prev, habit]);
-  };
-
-  useEffect(() => {
-    localStorage.setItem("habits", JSON.stringify(habitList));
-  }, [habitList]);
-
-  const changeStatus = (id) => {
-    const today = new Date().toISOString().split("T")[0];
-    setHabitList((prev) =>
-      prev.map((habit) => {
-        if (habit.id !== id) return habit;
-        const alreadyCompleted = habit.completedDates.includes(today);
-
-        return {
-          ...habit,
-          completed: !habit.completed,
-          completedDates: alreadyCompleted
-            ? habit.completedDates.filter((date) => date !== today)
-            : [...habit.completedDates, today],
-        };
-      }),
-    );
-  };
-
-  const deleteHabit = (id) => {
-    setHabitList((prev) => prev.filter((habit) => habit.id !== id));
-  };
-
+function App() {
   return (
-    <div className="min-h-screen bg-gradient-to-br from-indigo-50 via-slate-50 to-slate-200">
-      <div className="mx-auto max-w-4xl px-4 py-5">
-        <h1 className="mb-1 text-center text-3xl font-bold text-slate-800">
-          Habit Tracker 🚀
-        </h1>
+    <BrowserRouter>
+      <div className="h-screen bg-slate-100">
+        <Sidebar />
 
-        <p className="mb-6 text-center text-sm text-slate-500">
-          Build consistency one day at a time
-        </p>
-
-        <div className="rounded-3xl bg-white p-8 shadow-xl space-y-8">
-          <HabitForm addHabit={addHabit} />
-
-          <HabitStats habitList={habitList} />
-
-          <HabitList
-            habitList={habitList}
-            changeStatus={changeStatus}
-            deleteHabit={deleteHabit}
-          />
-        </div>
+        <main className="ml-72 h-screen overflow-y-auto">
+          <div className="min-h-full bg-gradient-to-br from-slate-50 via-slate-100 to-slate-200 p-8">
+            <Routes>
+              <Route path="/" element={<Dashboard />} />
+              <Route path="/calendar" element={<Calendar />} />
+              <Route path="/analytics" element={<Analytics />} />
+            </Routes>
+          </div>
+        </main>
       </div>
-    </div>
+    </BrowserRouter>
   );
-};
+}
 
 export default App;

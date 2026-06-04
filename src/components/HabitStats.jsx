@@ -1,7 +1,10 @@
 const HabitStats = ({ habitList }) => {
   const total = habitList.length;
+  const today = new Date().toISOString().split("T")[0];
 
-  const completed = habitList.filter((habit) => habit.completed).length;
+  const completed = habitList.filter((habit) =>
+    habit.completedDates.includes(today),
+  ).length;
 
   const remaining = total - completed;
 
